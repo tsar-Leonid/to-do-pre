@@ -28,6 +28,13 @@ function createItem(item) {
 
 	textElement.textContent = item;
 
+		deleteButton.addEventListener("click", function () {
+		clone.remove();
+		items = getTasksFromDOM();
+		saveTasks(items);
+	});
+
+
 	return clone;
 
 }
