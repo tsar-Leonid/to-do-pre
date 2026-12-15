@@ -21,14 +21,14 @@ function loadTasks() {
 function createItem(item) {
 	const template = document.getElementById("to-do__item-template");
 	const clone = template.content.querySelector(".to-do__item").cloneNode(true);
-  const textElement = clone.querySelector(".to-do__item-text");
-  const deleteButton = clone.querySelector(".to-do__item-button_type_delete");
-  const duplicateButton = clone.querySelector(".to-do__item-button_type_duplicate");
-  const editButton = clone.querySelector(".to-do__item-button_type_edit");
+	const textElement = clone.querySelector(".to-do__item-text");
+	const deleteButton = clone.querySelector(".to-do__item-button_type_delete");
+	const duplicateButton = clone.querySelector(".to-do__item-button_type_duplicate");
+	const editButton = clone.querySelector(".to-do__item-button_type_edit");
 
 	textElement.textContent = item;
 
-		deleteButton.addEventListener("click", function () {
+	deleteButton.addEventListener("click", function () {
 		clone.remove();
 		items = getTasksFromDOM();
 		saveTasks(items);
@@ -43,7 +43,7 @@ function createItem(item) {
 		saveTasks(items);
 	});
 
-		editButton.addEventListener("click", function () {
+	editButton.addEventListener("click", function () {
 		textElement.setAttribute("contenteditable", "true");
 		textElement.focus();
 	});
@@ -54,10 +54,9 @@ function createItem(item) {
 		saveTasks(items);
 	});
 
-
 	return clone;
-
 }
+
 
 function getTasksFromDOM() {
 	const itemsNamesElements = document.querySelectorAll(".to-do__item-text");
