@@ -37,6 +37,16 @@ function saveTasks(tasks) {
 
 }
 
+formElement.addEventListener("submit", function (evt) {
+	evt.preventDefault();
+
+	const item = inputElement.value;
+
+	listElement.prepend(createItem(item));
+
+	inputElement.value = "";
+});
+
 items = loadTasks();
 
 items.forEach(function (item) {
